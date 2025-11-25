@@ -1,24 +1,13 @@
+//go:build (amd64 || 386) && (linux || darwin || windows)
+// +build amd64 386
+// +build linux darwin windows
+
 package cpuid
 
 import (
 	"encoding/json"
 	"os"
 )
-
-// Entry represents one cpuid call result.
-type Entry struct {
-	Leaf    uint32 `json:"leaf"`
-	Subleaf uint32 `json:"subleaf"`
-	EAX     uint32 `json:"eax"`
-	EBX     uint32 `json:"ebx"`
-	ECX     uint32 `json:"ecx"`
-	EDX     uint32 `json:"edx"`
-}
-
-// Data holds a slice of Entry.
-type Data struct {
-	Entries []Entry `json:"entries"`
-}
 
 // CaptureData traverses the full CPUID hierarchy and writes the data to cpuid_data.json.
 func CaptureData(filename string) error {

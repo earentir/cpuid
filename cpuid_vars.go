@@ -1,3 +1,7 @@
+//go:build (amd64 || 386) && (linux || darwin || windows)
+// +build amd64 386
+// +build linux darwin windows
+
 package cpuid
 
 var (
@@ -23,74 +27,6 @@ type Feature struct {
 	vendor                string // "amd", "intel", or "common"
 	equivalentFeatureName string // equivalent feature name here
 	equivalent            int    // equivalent int here
-}
-
-// CPUCacheInfo Stores information about the CPU cache
-type CPUCacheInfo struct {
-	Level            uint32
-	Type             string
-	SizeKB           uint32
-	Ways             uint32
-	LineSizeBytes    uint32
-	TotalSets        uint32
-	MaxCoresSharing  uint32
-	Flags            uint32
-	SelfInitializing bool
-	FullyAssociative bool
-	MaxProcessorIDs  uint32
-	WritePolicy      string
-}
-
-// ProcessorModel Stores the Processor Model Information
-type ProcessorModel struct {
-	SteppingID       uint32
-	ModelID          uint32
-	FamilyID         uint32
-	ProcessorType    uint32
-	ExtendedModelID  uint32
-	ExtendedFamilyID uint32
-	ExtendedModel    uint32
-	ExtendedFamily   uint32
-}
-
-// ProcessorInfo Stores Basic Information about the CPU
-type ProcessorInfo struct {
-	MaxLogicalProcessors uint32
-	InitialAPICID        uint32
-	PhysicalAddressBits  uint32
-	LinearAddressBits    uint32
-	CoreCount            uint32
-	ThreadPerCore        uint32
-}
-
-// TLBEntry represents a single TLB entry configuration
-type TLBEntry struct {
-	PageSize      string
-	Entries       int
-	Associativity string
-}
-
-// TLBLevel represents TLB information for a specific cache level
-type TLBLevel struct {
-	Data        []TLBEntry
-	Instruction []TLBEntry
-	Unified     []TLBEntry
-}
-
-// TLBInfo represents the complete TLB information for a processor
-type TLBInfo struct {
-	Vendor string
-	L1     TLBLevel
-	L2     TLBLevel
-	L3     TLBLevel
-}
-
-// IntelHybridInfo holds hybrid CPU information.
-type IntelHybridInfo struct {
-	HybridCPU     bool
-	NativeModelID uint32
-	CoreType      uint32
-	CoreTypeName  string
 }
 
 var cpuFeaturesList = map[string]FeatureSet{

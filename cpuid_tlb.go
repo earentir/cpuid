@@ -1,3 +1,7 @@
+//go:build (amd64 || 386) && (linux || darwin || windows)
+// +build amd64 386
+// +build linux darwin windows
+
 // Package cpuid provides information about the CPU running the current program.
 package cpuid
 

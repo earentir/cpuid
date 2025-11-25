@@ -1,5 +1,5 @@
-//go:build arm || (arm64 && linux) || darwin
-// +build arm arm64,linux darwin
+//go:build arm || (arm64 && linux)
+// +build arm arm64,linux
 
 package cpuid
 

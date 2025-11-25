@@ -1,3 +1,6 @@
+//go:build !arm && !arm64
+// +build !arm,!arm64
+
 // Package cpuid provides information about the CPU running the current program.
 package cpuid
 
